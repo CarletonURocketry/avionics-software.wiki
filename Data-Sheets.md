@@ -33,3 +33,16 @@ GNSS module
   * The documentation for this part is not publicly linked on the manufacturer’s website. Iff you are a CU InSpace member who needs this documentation please contact Samuel Dewan (samuel.dewan@carleton.ca)
 
 # Radios
+### Microchip RN2483
+413 MHz radio
+  * [Data Sheet](http://ww1.microchip.com/downloads/en/DeviceDoc/50002346C.pdf)
+  * [Command Reference User’s Guide](http://ww1.microchip.com/downloads/en/DeviceDoc/RN2483-LoRa-Technology-Module-Command-Reference-User-Guide-DS40001784G.pdf)
+  * [Brochure](http://ww1.microchip.com/downloads/en/DeviceDoc/70005219A.pdf)
+  * [Lo-Ra Designer’s Guide](https://www.semtech.com/uploads/documents/LoraDesignGuide_STD.pdf)
+  * [Lo-Ra Low Energy Design](https://www.semtech.com/uploads/documents/LoraLowEnergyDesign_STD.pdf)
+
+### RFM69HCW
+915 MHz radio
+  * [Data Sheet](https://cdn.sparkfun.com/datasheets/Wireless/General/RFM69HCW-V1.1.pdf)
+  * [SX1231 UHF Transceiver IC](https://www.semtech.com/uploads/documents/sx1231.pdf)
+
