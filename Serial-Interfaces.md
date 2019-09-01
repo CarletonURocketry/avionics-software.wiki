@@ -34,17 +34,17 @@ SPI can be configured in several different modes. In the one we use bits are rea
 
 ![SPI Mode 0](Images/SPI-Mode-0.png)
 
-#### Inter-Integrated Circuit (I^2^C)
+#### Inter-Integrated Circuit (I<sup>2</sup>C)
 
-I^2^C (sometimes written I2C or IIC, pronounced "eye-squared-see", "eye-two-see" or "eye-eye-see") is a more complicated serial protocol than asynchronous serial or SPI. It only uses two signals, but can allow for many devices to be connected to a single master without the need for chip select pins. I^2^C uses a clock line and a single data line for transfers in both directions.
+I<sup>2</sup>C (sometimes written I2C or IIC, pronounced "eye-squared-see", "eye-two-see" or "eye-eye-see") is a more complicated serial protocol than asynchronous serial or SPI. It only uses two signals, but can allow for many devices to be connected to a single master without the need for chip select pins. I<sup>2</sup>C uses a clock line and a single data line for transfers in both directions.
 
-I^2^C is faster than asynchronous serial, but generally slower than SPI. The I^2^C standard defines 5 possible speeds, 100 kBit/s Standard Mode, 400 kBit/s Fast Mode, 1 MBit/s Fast Mode Plus, 3.4 MBit/s High-speed Mode and a 5 MBit/s Ultra-fast Mode. The SAM D21 supports speeds up to 3.4 MBit/s, but we generally use Fast Mode since it is the fastest speed supported by most of the peripherals that we use.
+I<sup>2</sup>C is faster than asynchronous serial, but generally slower than SPI. The I<sup>2</sup>C standard defines 5 possible speeds, 100 kBit/s Standard Mode, 400 kBit/s Fast Mode, 1 MBit/s Fast Mode Plus, 3.4 MBit/s High-speed Mode and a 5 MBit/s Ultra-fast Mode. The SAM D21 supports speeds up to 3.4 MBit/s, but we generally use Fast Mode since it is the fastest speed supported by most of the peripherals that we use.
 
-The I^2^C lines are open-drain, which means that they have external pull-up resistors. The master and slave never pull the I^2^C lines high, they only ever pull them low or allow them to be pulled high by the resistors. The topology of an I^2^C bus with a single master and two slaves is show below:
+The I<sup>2</sup>C lines are open-drain, which means that they have external pull-up resistors. The master and slave never pull the I<sup>2</sup>C lines high, they only ever pull them low or allow them to be pulled high by the resistors. The topology of an I<sup>2</sup>C bus with a single master and two slaves is show below:
 
 ![I2C-Connection](Images/I2C-Connection.png)
 
-In order to share the bus between multiple slaves, each slave is given a seven bit long address. Transfers on the I^2^C bus are split into transactions and each transaction contains one or more messages. Each message begins with a start condition, which is a falling edge on the data line while the clock is high, followed the slave address and a bit indicating whether the master intends to read from or write to the slave. The addressed slave will respond by sending and acknowledgment (ACK) or not-acknowledgment (NACK) to indicate whether it is able to proceed with the transaction. If the transaction proceeds, the address will be followed by zero or more data packets, each packet consisting of eight bytes transmitted by either the master or slave followed by an ACK or NACK from the receiving device. The master can start new message within the same transaction by sending another start condition, refered to as a repeated start, followed by an address. The master can end the transaction by sending a stop condition which is a rising edge on the data line while the clock is high.
+In order to share the bus between multiple slaves, each slave is given a seven bit long address. Transfers on the I<sup>2</sup>C bus are split into transactions and each transaction contains one or more messages. Each message begins with a start condition, which is a falling edge on the data line while the clock is high, followed the slave address and a bit indicating whether the master intends to read from or write to the slave. The addressed slave will respond by sending and acknowledgment (ACK) or not-acknowledgment (NACK) to indicate whether it is able to proceed with the transaction. If the transaction proceeds, the address will be followed by zero or more data packets, each packet consisting of eight bytes transmitted by either the master or slave followed by an ACK or NACK from the receiving device. The master can start new message within the same transaction by sending another start condition, refered to as a repeated start, followed by an address. The master can end the transaction by sending a stop condition which is a rising edge on the data line while the clock is high.
 
 A transaction with a single two byte long message is show below:
 
@@ -228,11 +228,11 @@ extern uint8_t sercom_spi_clear_transaction(struct sercom_spi_desc_t *spi_inst,
 
 The `sercom_spi_clear_transaction` function can clear a transaction before it has started or after it is done. If the transaction is in progress the function will return a non-zero value and the transaction will not be stoped.
 
-#### Inter-Integrated Circuit (I^2^C)
+#### Inter-Integrated Circuit (I<sup>2</sup>C)
 
 ##### Initializing the Driver
 
-The I^2^C driver's init function is declared as follows:
+The I<sup>2</sup>C driver's init function is declared as follows:
 
 ```c
 extern void init_sercom_i2c(struct sercom_i2c_desc_t *descriptor, Sercom *sercom,
@@ -244,7 +244,7 @@ The following arguments are required:
 
 | Argument          | Description                                                  |
 | ----------------- | ------------------------------------------------------------ |
-| `descriptor`      | A pointer to a `struct sercom_spi_desc_t` to be used to store the information associated with this instance of the I^2^C driver |
+| `descriptor`      | A pointer to a `struct sercom_spi_desc_t` to be used to store the information associated with this instance of the I<sup>2</sup>C driver |
 | `sercom`          | A pointer to the register space for the SERCOM hardware instance to be used by the driver instance |
 | `core_freq`       | The frequency of the clock to be used as the SERCOM core clock, used in calculating clock speed settings |
 | `core_clock_mask` | Bitmask to select the Generic Clock Generator to be used to supply the SERCOMs core clock |
@@ -253,20 +253,20 @@ The following arguments are required:
 
 ##### Service Function
 
-Unlike the SPI and asynchronous serial drivers the I^2^C driver has a service function that needs to be called in each iteration of the main loop.
+Unlike the SPI and asynchronous serial drivers the I<sup>2</sup>C driver has a service function that needs to be called in each iteration of the main loop.
 
-##### I^2^C Transactions
+##### I<sup>2</sup>C Transactions
 
-The I^2^C driver is transaction based, much like the SPI driver. It is much more complex than the SPI driver though: there are four different transaction types and transactions can fail. With SPI, it is always possible to complete a transaction even if there is no device on the other end. With I^2^C the device address and every byte sent must be acknowledged which means that transactions do not always succeed.
+The I<sup>2</sup>C driver is transaction based, much like the SPI driver. It is much more complex than the SPI driver though: there are four different transaction types and transactions can fail. With SPI, it is always possible to complete a transaction even if there is no device on the other end. With I<sup>2</sup>C the device address and every byte sent must be acknowledged which means that transactions do not always succeed.
 
 The possible transaction types are as follows:
 
 | Transaction Type | Description                                                  |
 | ---------------- | ------------------------------------------------------------ |
-| Generic          | A generic I^2^C transaction works in the same way as an SPI transaction. The caller provides input and output buffers, a number of bytes to be written and a number of bytes to be read. |
-| Register Write   | A register write is a special case of a generic transaction which is designed to accommodate the way in which most I^2^C devices perform register operations. A one byte register address is written to the device followed by a specified number of bytes from a buffer. |
-| Register Read    | A register read is a special case of a generic transaction which is designed to accommodate the way in which most I^2^C devices perform register operations. A one byte register address is written to the device then a specified number of bytes are read from the device to a buffer. |
-| Bus Scan         | This is a special transaction which tries every possible I^2^C address and records which addresses are acknowledged. This provides a list of the addresses of all devices which are connected to the I^2^C bus and listening. |
+| Generic          | A generic I<sup>2</sup>C transaction works in the same way as an SPI transaction. The caller provides input and output buffers, a number of bytes to be written and a number of bytes to be read. |
+| Register Write   | A register write is a special case of a generic transaction which is designed to accommodate the way in which most I<sup>2</sup>C devices perform register operations. A one byte register address is written to the device followed by a specified number of bytes from a buffer. |
+| Register Read    | A register read is a special case of a generic transaction which is designed to accommodate the way in which most I<sup>2</sup>C devices perform register operations. A one byte register address is written to the device then a specified number of bytes are read from the device to a buffer. |
+| Bus Scan         | This is a special transaction which tries every possible I<sup>2</sup>C address and records which addresses are acknowledged. This provides a list of the addresses of all devices which are connected to the I<sup>2</sup>C bus and listening. |
 
 The following functions are used to start transactions:
 
@@ -294,7 +294,7 @@ extern uint8_t sercom_i2c_start_scan(struct sercom_i2c_desc_t *i2c_inst,
 
 For all of the above functions `trans_id` is a pointer to memory in which the transaction ID for the enqueued transaction can be stored. The functions return 0 if the transaction cannot be enqueued (probably because the queue is full). For the functions that take a device address it should be the right aligned 7 bit address for the device.
 
-A number of functions exist to get the result or status of an I^2^C transaction:
+A number of functions exist to get the result or status of an I<sup>2</sup>C transaction:
 
 ```c
 extern uint8_t sercom_i2c_transaction_done(struct sercom_i2c_desc_t *i2c_inst,
@@ -308,7 +308,7 @@ extern uint8_t sercom_i2c_device_avalaible(struct sercom_i2c_desc_t *i2c_inst,
                                            uint8_t trans_id, uint8_t address);
 ```
 
- The `sercom_i2c_transaction_done` function works the same way as its SPI equivalent. Unlike SPI, we also have the `sercom_i2c_transaction_state` function which provides more detailed information on the I^2^C transaction. The state is most useful for determining whether the transaction completed successfully. The possible values of the transaction state are as follows:
+ The `sercom_i2c_transaction_done` function works the same way as its SPI equivalent. Unlike SPI, we also have the `sercom_i2c_transaction_state` function which provides more detailed information on the I<sup>2</sup>C transaction. The state is most useful for determining whether the transaction completed successfully. The possible values of the transaction state are as follows:
 
 | State                        | Description                                                  |
 | ---------------------------- | ------------------------------------------------------------ |
@@ -323,15 +323,15 @@ extern uint8_t sercom_i2c_device_avalaible(struct sercom_i2c_desc_t *i2c_inst,
 | `I2C_STATE_ARBITRATION_LOST` | Lost arbitration on I2C bus, transaction aborted             |
 | `I2C_STATE_SLAVE_NACK`       | The slave did not ACK it's address or a another byte which was sent to it, transaction aborted |
 
-When an I^2^C transaction is finished, one should always check if it was aborted prematurely. If `sercom_i2c_transaction_done` returns true and `sercom_i2c_transaction_state` returns anything other than `I2C_STATE_DONE` the transaction failed and should be retried.
+When an I<sup>2</sup>C transaction is finished, one should always check if it was aborted prematurely. If `sercom_i2c_transaction_done` returns true and `sercom_i2c_transaction_state` returns anything other than `I2C_STATE_DONE` the transaction failed and should be retried.
 
 The result of a bus scan transaction can be queried with the `sercom_i2c_device_available` function. When called with the transaction ID of a bus scan transaction, `sercom_i2c_device_available` indicates whether any device with a certain address was found to be present on the bus.
 
-The last function in the I^2^C driver is:
+The last function in the I<sup>2</sup>C driver is:
 
 ```c
 extern uint8_t sercom_i2c_clear_transaction(struct sercom_i2c_desc_t *i2c_inst,
                                             uint8_t trans_id);
 ```
 
-The `sercom_i2c_clear_transaction` works in the same way as its SPI equivalent. All I^2^C transactions should be cleared as soon as they are confirmed to be done and any information about their state that is needed has been read from the transaction. Note that once `sercom_i2c_clear_transaction` is called on a transaction ID `sercom_i2c_transaction_state` and `sercom_i2c_device_avaliable` will not return meaningful values.
+The `sercom_i2c_clear_transaction` works in the same way as its SPI equivalent. All I<sup>2</sup>C transactions should be cleared as soon as they are confirmed to be done and any information about their state that is needed has been read from the transaction. Note that once `sercom_i2c_clear_transaction` is called on a transaction ID `sercom_i2c_transaction_state` and `sercom_i2c_device_avaliable` will not return meaningful values.

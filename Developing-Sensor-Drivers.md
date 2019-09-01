@@ -14,7 +14,7 @@ In this document is, for the most part, written in such a way that it is general
 
 ### Sensor Interface Basics
 
-The sensors we use are connected to the microcontroller over a serial interface (usually I^2^C or SPI). The majority of the sensor's interfaces consist of reading from and writing to a number of registers and/or sending short commands to the sensors over the serial interface. The details of using the serial interfaces to send and receive bytes from external peripherals are described in [Serial Interfaces](Serial-Interfaces).
+The sensors we use are connected to the microcontroller over a serial interface (usually I<sup>2</sup>C or SPI). The majority of the sensor's interfaces consist of reading from and writing to a number of registers and/or sending short commands to the sensors over the serial interface. The details of using the serial interfaces to send and receive bytes from external peripherals are described in [Serial Interfaces](Serial-Interfaces).
 
 The MS5611 is a fairly simple device. It has 5 commands:
 
@@ -48,7 +48,7 @@ Most sensor drivers should consist of three files.
 - `<part number>.h`
 - `<part number>.c`
 
-The registers or commands header contains preprocessor macros for all of the commands and/or register addresses as well as all of the fields in the commands. It should also have the I^2^C address for sensors connected to the I^2^C bus. You may also want to write structures to represent the register formats if there are many registers which are divided into subfields. In the repository, `ms5611-commands.h` is a good example of a header file with defines a list of commands and some values to help encode arguments in them as well as an I^2^C address (note that the address is exactly 7 bits long). `mcp23s17-registers.h` is an example of a header file that describes all of the registers for a part (ignore the register map structure at the end though, for most parts it is unnecessary). 
+The registers or commands header contains preprocessor macros for all of the commands and/or register addresses as well as all of the fields in the commands. It should also have the I<sup>2</sup>C address for sensors connected to the I<sup>2</sup>C bus. You may also want to write structures to represent the register formats if there are many registers which are divided into subfields. In the repository, `ms5611-commands.h` is a good example of a header file with defines a list of commands and some values to help encode arguments in them as well as an I<sup>2</sup>C address (note that the address is exactly 7 bits long). `mcp23s17-registers.h` is an example of a header file that describes all of the registers for a part (ignore the register map structure at the end though, for most parts it is unnecessary). 
 
 The other header file contains the declaration for the driver instance descriptor, the declarations of any subtypes within the instance descriptor such as enums and the declarations for all of the drivers functions.
 
@@ -60,8 +60,8 @@ We want to write most of our drivers in such a way that they could, in theory, b
 
 The instance descriptor structure should contain the following data:
 
-- The serial driver instance (SERCOM SPI, I^2^C or UART descriptor) used to communicate with the peripheral and a place to store a transaction ID
-- Any other information required to communicate with the correct peripheral such as the I^2^C address or SPI chip select pin
+- The serial driver instance (SERCOM SPI, I<sup>2</sup>C or UART descriptor) used to communicate with the peripheral and a place to store a transaction ID
+- Any other information required to communicate with the correct peripheral such as the I<sup>2</sup>C address or SPI chip select pin
 - Buffers for data read from the sensor
 - The last system time at which the sensor was read (copied from the global `millis` variable)
 - Any intermediate values used in calculations or other state which needs to be preserved between calls to the drivers service function
@@ -151,7 +151,7 @@ void init_ms5611 (struct ms5611_desc_t *inst,
 }
 ```
 
-The init function for the MS5611 driver stores the I^2^C instance descriptor and I^2^C address for the sensor, which it calculates based on the base address (which is provided in the datasheet) and the `csb` value. The `csb` value passed to the init function reflects the value connected to the physical `csb` pin of the sensor. It is common for I^2^C sensors to have physical pins which change one or more bits of their address in order to allow for more than one of the same model of sensor to be connected to the same I^2^C bus. `MS5611_ADDR` and `MS5611_ADDR_CSB_Pos` are defined in `ms5611-commands.h`.
+The init function for the MS5611 driver stores the I<sup>2</sup>C instance descriptor and I<sup>2</sup>C address for the sensor, which it calculates based on the base address (which is provided in the datasheet) and the `csb` value. The `csb` value passed to the init function reflects the value connected to the physical `csb` pin of the sensor. It is common for I<sup>2</sup>C sensors to have physical pins which change one or more bits of their address in order to allow for more than one of the same model of sensor to be connected to the same I<sup>2</sup>C bus. `MS5611_ADDR` and `MS5611_ADDR_CSB_Pos` are defined in `ms5611-commands.h`.
 
 The MS5611 driver's initializer also takes the period of time between sensor reads as an argument. Most sensors need to be polled periodically and should take the polling period as an argument to the initializer so that it can be configured at compile time on a per instance basis. The final argument to the init function is `calculate_altitude` which is a boolean value indicating whether the driver should calculate an altitude value each time it polls the sensor. The code to calculate the altitude consists of CPU intensive floating point math, so it is better to avoid executing it if only the pressure value is needed (like for the pressure sensor connected to the pitot tube).
 
