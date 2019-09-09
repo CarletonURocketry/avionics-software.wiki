@@ -119,7 +119,7 @@ Launch MDB by runing the script appropriate for your operating system:
 | Platform         | MDB path                                                     |
 | ---------------- | ------------------------------------------------------------ |
 | Linux            | `/opt/microchip/mplabx/vn.nn/mplab_ide/bin/mdb.sh`           |
-| macOS            | `/Applications/microchip/mplabx/vn.nn/mplab_ide.app/`<br />`Contents/Resources/mplab_ide/bin/mdb.sh` |
+| macOS            | `/Applications/microchip/mplabx/vn.nn/mplab_platform/bin/mdb.sh` |
 | Windows (64 bit) | `c:\Program Files (x86)\Microchip\MPLABX\vn.nn\mplab_ide\bin>mdb.bat` |
 | Windows (32 bit) | `c:\Program Files\Microchip\MPLABX\vn.nn\mplab_ide\bin>mdb.bat` |
 
