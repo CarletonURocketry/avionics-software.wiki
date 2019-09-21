@@ -6,11 +6,15 @@ There will also be pages documenting APIs for specific modules and overall opera
 
 #### Getting Started
 
-* [Summary of Avionics Requirements](Images/Avionics-Reqs-Summary.pdf)
+* [Summary of Avionics Requirements (PDF of slidshow)](Images/Avionics-Reqs-Summary.pdf)
 * [Installing and using the ARM toolchain](ARM-Toolchain)
+* [Setting up a Development Environment on Windows](Development-Environment-On-Windows)
+
+#### Guides
+
 * [Serial Interfaces](Serial-Interfaces)
 * [Guide to developing sensor drivers](Developing-Sensor-Drivers)
 
-#### General Documentation
+#### Third Party Documentation
 
 * [List of datasheets](Data-Sheets)
