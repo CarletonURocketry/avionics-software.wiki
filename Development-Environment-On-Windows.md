@@ -64,7 +64,7 @@ This will install the toolchain to `/opt/sam-toolchain`, the tools will be locat
 
 In order to get GDB to work, it may be necessary to install libncurses5. This package should be available in the repositories for your distribution, though it may have a slightly different name. 
 
-It is also possible to use an ARM toolchain installed through your distributions package manager, though it probably won't work as easily as the Microchip toolchain. More information on this is available on the  [ARM Toolchain](ARM-Toolchain) page of the wiki.
+It is also possible to use an ARM toolchain installed through your distributions package manager, though it probably won't work as easily as the Microchip toolchain. More information on this is available on the [ARM Toolchain](ARM-Toolchain) page of the wiki.
 
 ##### OpenOCD
 
@@ -90,7 +90,7 @@ To launch GDB you can run the following command:
 make debug CORTEX_TOOLCHAIN_BIN=/path/to/toolchain/bin/folder
 ```
 
-If you are not using OpenOCD, look at the instruction [here](https://docs.microsoft.com/en-us/windows/wsl/install-win10).
+If you are not using OpenOCD, look at the instructions on the [ARM Toolchain](ARM-Toolchain) page of the wiki.
 
 ### Using the Serial Interface
 
