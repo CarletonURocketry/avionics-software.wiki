@@ -6,6 +6,7 @@ There will also be pages documenting APIs for specific modules and overall opera
 
 #### Getting Started
 
+* [Summary of Avionics Requirements](Images/Avionics-Reqs-Summary.pdf)
 * [Installing and using the ARM toolchain](ARM-Toolchain)
 * [Serial Interfaces](Serial-Interfaces)
 * [Guide to developing sensor drivers](Developing-Sensor-Drivers)
@@ -13,4 +14,3 @@ There will also be pages documenting APIs for specific modules and overall opera
 #### General Documentation
 
 * [List of datasheets](Data-Sheets)
-
