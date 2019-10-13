@@ -3,7 +3,8 @@ Welcome to the CU InSpace avionics wiki!
 #### Getting Started
 
 * [Summary of Avionics Requirements (PDF slideshow)](Images/Avionics-Reqs-Summary.pdf)
-* [Installing and using the ARM toolchain](ARM-Toolchain)
+* [Installing the ARM toolchain](Installing-The-Toolchain)
+* [Using the ARM toolchain](Using-The-Toolchain)
 * [Setting up a Development Environment on Windows](Development-Environment-On-Windows)
 * [Blinking an LED](Blinking-an-LED)
 
