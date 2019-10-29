@@ -262,7 +262,7 @@ Once we have this pointer it can be used like a pointer to a normal variable, as
 (*((volatile uint32_t*)0x41004480)) = 5;
 ```
 
-Not that we have to deference the pointer to change its value. To make things easier to use we often define macros for registers which we can read from and write to just like variables, for example:
+Not that we have to dereference the pointer to change its value. To make things easier to use we often define macros for registers which we can read from and write to just like variables, for example:
 
 ```c
 #define PORTB_DIR (*((volatile uint32_t *)(0x41004480)))
