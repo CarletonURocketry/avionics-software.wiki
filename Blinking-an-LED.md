@@ -313,9 +313,9 @@ In order to the LED pin an output we need to set the corresponding bit in port B
 void init_blinky (void)
 {
     // Configure the DEBUG0 LED as an output
-		(*((volatile uint32_t *)(0x41004480))) |= (1 << 15);
-  	// Enable high drive strengh for DEBUG0 (bit 6 is DRVSTR)
-  	(*((volatile uint8_t *)(0x410044cf))) |= (1 << 6);
+    (*((volatile uint32_t *)(0x41004480))) |= (1 << 15);
+    // Enable high drive strength for DEBUG0 (bit 6 is DRVSTR)
+    (*((volatile uint8_t *)(0x410044cf))) |= (1 << 6);
 }
 ```
 
@@ -336,9 +336,9 @@ To toggle the LED we will use the same logic we used with the GPIO library, but 
 void init_blinky (void)
 {
     // Configure the DEBUG0 LED as an output
-		(*((volatile uint32_t *)(0x41004480))) |= (1 << 15);
-  	// Enable high drive strengh for PB15 (bit 6 is DRVSTR)
-  	(*((volatile uint8_t *)(0x410044cf))) |= (1 << 6);
+    (*((volatile uint32_t *)(0x41004480))) |= (1 << 15);
+    // Enable high drive strength for PB15 (bit 6 is DRVSTR)
+    (*((volatile uint8_t *)(0x410044cf))) |= (1 << 6);
 }
 
 void blinky_service (void)
@@ -374,9 +374,9 @@ Keeping track of all of the register addresses for all of the peripherals in eve
 void init_blinky (void)
 {
     // Configure the DEBUG0 LED as an output
-		PORT->Group[1].DIR.reg |= (1 << 15);
-  	// Enable high drive strengh for DEBUG0 (bit 6 is DRVSTR)
-  	PORT->Group[1].PINCFG[15].bit.DRVSTR = 1;
+    PORT->Group[1].DIR.reg |= (1 << 15);
+    // Enable high drive strength for DEBUG0 (bit 6 is DRVSTR)
+    PORT->Group[1].PINCFG[15].bit.DRVSTR = 1;
 }
 
 void blinky_service (void)
