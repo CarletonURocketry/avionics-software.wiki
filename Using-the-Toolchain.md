@@ -8,7 +8,7 @@ make build CORTEX_TOOLCHAIN_BIN=<location_of_toolchain_binaries>
 
 Replace `<location_of_toolchain_binaries>` with the path to the `bin` folder of your arm-none-eabi-gcc toolchain installation from earlier in the document.
 
-This command will create an obj folder. In this folder an object file and assembly listing for each source file will be created as well as a file called main.elf, which is the binary to be loaded onto the microcontroller.
+This command will create an obj folder. In this folder an object file and assembly listing for each source file will be created as well as a file called main.elf which is the binary to be loaded onto the microcontroller.
 
 In order to speed up the build process, especially when building the entire project from scratch, you can use the `-j <number of threads>` flag with `make build` to compile multiple files concurrently. A good rule of thumb for how many threads to use is twice the number of CPU cores that your computer has.
 
@@ -22,7 +22,7 @@ make clean
 
 #### Atmel ICE, Segger J-Link and Xplained Pro
 
-The makefile is able to automatically start GDB and OpenOCD when using a CMSIS comparable programmer or a Segger J-Link programmer. To do this, from the avionics repository folder run:
+The makefile is able to automatically start GDB and OpenOCD when using a CMSIS compatible programmer or a Segger J-Link programmer. To do this run the following from the avionics repository folder:
 
 ```sh
 make debug CORTEX_TOOLCHAIN_BIN=<location_of_toolchain_binaries> OPENOCD_PATH=<path_to_openocd_binary> OPENOCD_INTERFACE=<cmsis/jlink>
@@ -30,9 +30,9 @@ make debug CORTEX_TOOLCHAIN_BIN=<location_of_toolchain_binaries> OPENOCD_PATH=<p
 
 Replace `<location_of_toolchain_binaries>` with the path to the `bin` folder of your arm-none-eabi-gcc toolchain installation (e.g. `/opt/sam-toolchain/bin`).
 
- `<path_to_openocd_binary>` must be replaced with the complete path to the OpenOCD program. On Windows this path should end in `openocd.exe` and must not contain any spaces (remember that from the Windows Subsystem for Linux your C drive is located at `/mnt/c`). If when you open a terminal you can run `openocd` without seeing a command not found message, which is quite likely if you are using Linux or macOS, you can leave out the `OPENOCD_PATH` section out of the command entirely.
+ `<path_to_openocd_binary>` must be replaced with the complete path to the OpenOCD program. On Windows this path should end in `openocd.exe` and must not contain any spaces (remember that from the Windows Subsystem for Linux your C drive is located at `/mnt/c`). If, when you open a terminal, you can run `openocd` without seeing a command not found message, which is quite likely if you are using Linux or macOS, you can leave the `OPENOCD_PATH` section out of the command entirely.
 
-Finally, `<cmsis/jlink>` should be replaced by either `cmsis` or `jlink`. If you are using a Segger J-Link programmer replace `<cmsis/jlink>` with `jlink`, otherwise replace it with `cmsis`. If  `OPENOCD_INTERFACE` is not specified the makefile will not start OpenOCD automatically, instead it will attempt to connect to a GDB server running on port 2331.
+Finally, `<cmsis/jlink>` should be replaced by either `jlink` if you are using a Segger J-Link programmer or `cmsis` otherwise. If  `OPENOCD_INTERFACE` is not specified the makefile will not start OpenOCD automatically, instead it will attempt to connect to a GDB server running on port 2331.
 
 After you run the make command you will be at the GDB prompt. Once in GDB, it is possible to run the following commands to program the microcontroller and start running the software:
 
@@ -126,6 +126,6 @@ Note that the SAM D21 microcontroller only has support for four hardware breakpo
 __asm__ __volatile__ ("bkpt #0");
 ```
 
-It is important that software breakpoints are removed as soon as one is done with them and they should not be committed to the repository, as a breakpoint instruction which is left in the code and is executed when a debugger is not attached to the microcontroller will result in a hard fault.
+**NOTE:** It is important that software breakpoints are removed as soon as they are no longer needed. They should not be committed to the repository because when a breakpoint instruction left in the code is executed when a debugger is not attached to the microcontroller will result in a hard fault.
 
 It is also theoretically possible to debug with MDB. In practice this is very difficult and many features do not work at all. If you want to try it you can find the documentation for MDB [here](http://ww1.microchip.com/downloads/en/DeviceDoc/50002102D.pdf).
