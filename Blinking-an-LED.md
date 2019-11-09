@@ -215,7 +215,7 @@ After adding this logic to the `blinky_service()` function the complete `blinky.
 void init_blinky (void)
 {
     // Configure the DEBUG0 LED as an output with high drive strength
-		gpio_set_pin_mode(DEBUG0_LED_PIN, GPIO_PIN_OUTPUT_STRONG);
+    gpio_set_pin_mode(DEBUG0_LED_PIN, GPIO_PIN_OUTPUT_STRONG);
 }
 
 void blinky_service (void)
@@ -344,7 +344,7 @@ void init_blinky (void)
 void blinky_service (void)
 {
     static uint32_t last_blink_time = 0;
-    
+
     // Check if enough time has elapsed since the last blink
     if ((millis - last_blink_time) > 250) {
         // Update the last time at which the LED was toggled
