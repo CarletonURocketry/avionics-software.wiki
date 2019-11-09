@@ -13,6 +13,10 @@ Welcome to the CU InSpace avionics wiki!
 * [Serial Interfaces](Serial-Interfaces)
 * [Guide to developing sensor drivers](Developing-Sensor-Drivers)
 
+#### Internal Documentation
+
+- [Guides and Manuals Repository (contains coding standards and Git guide)](https://github.com/CarletonURocketry/guides-and-manuals)
+
 #### Third Party Documentation
 
 * [List of datasheets](Data-Sheets)
