@@ -47,4 +47,4 @@ GNSS module
 915 MHz radio
 
   * [Data Sheet](https://cdn.sparkfun.com/datasheets/Wireless/General/RFM69HCW-V1.1.pdf)
-  * [SX1231 UHF Transceiver IC](https://www.semtech.com/uploads/documents/sx1231.pdf)
+  * [SX1231 UHF Transceiver IC](https://www.semtech.com/products/wireless-rf/fsk-transceivers/sx1231#download-resources)
