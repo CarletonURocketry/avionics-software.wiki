@@ -16,6 +16,7 @@ Welcome to the CU InSpace avionics wiki!
 #### Internal Documentation
 
 - [Guides and Manuals Repository (contains coding standards and Git guide)](https://github.com/CarletonURocketry/guides-and-manuals)
+- [MCU Board Pinout Summary](Documents/MCU-Board-Pinout-Summary.pdf)
 
 #### Third Party Documentation
 
