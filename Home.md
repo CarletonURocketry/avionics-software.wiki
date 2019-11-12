@@ -9,6 +9,7 @@ Welcome to the CU InSpace avionics wiki!
 * [Blinking an LED](Blinking-an-LED)
 * [A Guide to C Programming for Beginners (External Link)](http://beej.us/guide/bgc/)
 * [A Guide to Debugging with GDB for Beginners (External Link)](http://beej.us/guide/bggdb/)
+* [How CPUs Read Machine Code (External Link)](https://www.youtube.com/watch?v=yl8vPW5hydQ)
 
 #### Guides
 
