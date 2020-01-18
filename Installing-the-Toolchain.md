@@ -1,99 +1,161 @@
-A number of tools are required to compile the CU InSpace avionics software, program the microcontroller and debug the code. The toolchain includes:
+In order to compile the CU InSpace avionics software, download it to a microcontroller and debug it a number of programs are required. If you aren't comfortable with how to install software on Linux or macOS, skip right to the [step by step instructions](#step-by-step-Instructions) further down on this page.
 
-- A cross compiler and linker to generate a binary which can run on the avionics' Cortex-M0+ processor
-- Software to interface with the programming hardware, this is know as a GDB server
-- A debugger to load the binary onto the microcontroller and allow for in-circuit debugging
+## Required Tools
 
-In addition to the above software tools, a hardware device known as a programmer is required in order to flash the binary onto the microcontroller's flash memory and to allow in circuit debugging.
+The following tools are required to compile, download and debug the CU InSpace avionics firmware:
 
-## Compiler, Linker, Debugger and Build System
+- GCC for arm-none-eabi
+- Newlib for ARM
+- Binutils for arm-none-eabi
+- GDB for arm-none-eabi or a multi-architecture version of GDB
+- OpenOCD
+- Make
+- sed
 
-We use GCC to compile the CU InSpace avionics software. Specifically, we need to use a version of GCC which can generate binaries for the Cortex-M0+ processor in the microcontroller we are using. We also use the debugger which accompanies GCC, GDB.
+Additionally, Git is required in order to clone the project from GitHub and make contributions.
 
-The build system we use is GNU Make. The makefile in the repository automates the process of compiling the project and programming the microcontroller. While the project is not setup to support any specific IDE, many IDEs have integrated support for makefile based projects. The makefile also makes use of the common command line tools netcat (nc) and sed.
+### Where to get GCC
 
-#### Linux and macOS
+There are few different options for where to get GCC. If you are running Linux it is probably easiest to get the toolchain from your distributions repositories, as described below. Similarly, if you are running macOS it is probably easiest to get GCC from MacPorts or Homebrew (also described below).
 
-The easiest way to get a compatible version of GCC and GDB is to download a patched version of the toolchain directly from Microchip (the manufacturer of the microcontroller we are using). The toolchain is available from [this](https://www.microchip.com/mplab/avr-support/avr-and-arm-toolchains-c-compilers) page. Choose the correct version for your operating system from the "Arm GNU Toolchain for 32-bit Devices" section. The toolchain can be installed wherever you would like; just remember what directory it is in. On Linux or macOS `/opt` is usually a good place to install it .
+It is also possible to get the toolchain directly from ARM. The [GNU Embedded Toolchain for Arm](https://developer.arm.com/tools-and-software/open-source-software/developer-tools/gnu-toolchain/gnu-rm/downloads) includes GCC, GDB and binutils. Microchip, the vendor of the microcontroller we are using, also provides their own ARM toolchain distribution, which is available [here](https://www.microchip.com/mplab/avr-support/avr-and-arm-toolchains-c-compilers).
 
-Alternatively, any version of GCC (without Microchip patches) which supports the arm-none-eabi target should also work, though likely not without some additional work. If you are using Linux you can most likely get the required packages from your distribution's repositories. It will most likely be called `arm-none-eabi-gcc`. In addition, `arm-none-eabi-gdb`, `arm-none-eabi-libc` and `arm-none-eabi-binutils` may need to be installed separately. On macOS you can install the toolchain through Mac Ports or Homebrew.
+If the binaries for ARM toolchain you wish to use are not on your PATH, you can specify the directory in which they are located by setting the environment variable `CORTEX_TOOLCHAIN_BIN` when building the project.
 
-For macOS, GNU Make is included with Apple's developer tools installation, which comes with Xcode. Xcode is available [on the Mac App Store](https://apps.apple.com/ca/app/xcode/id497799835).
+### Linux
 
-On Linux, Make ships with many distributions. If you do not already have Make it will be available from your distribution's repositories.
+On Linux, all of the required tools should be available from your distribution's repositories. The exact packages required to install all of the toolchain requirements differ, but here are a few examples for popular distributions:
 
-#### Windows 10 (Windows Subsystem for Linux)
+##### Ubuntu
 
-The easiest way to build the project on Windows is to install the toolchain inside of the Windows Subsystem for Linux. There are more detailed instructions on setting up the toolchain on Windows on [this wiki page](Development-Environment-On-Windows).
-
-#### Windows (without the Windows Subsystem for Linux)
-
-While Make is available on Windows, our makefile does not work on Windows. There are a number of reasons for this including, but not limited too, the difference in path separators and the unavailability of sed on Windows.
-
-If you would like to try building the project on Windows, Microchip does provide a version of their toolchain for Windows on [this](https://www.microchip.com/mplab/avr-support/avr-and-arm-toolchains-c-compilers) page. Make is also available for Windows from a couple of different sources.
-
-## Programmer
-
-We use a couple of different programmers and depending on which one you are using slightly different software may be required. For the J-Link EDU Mini and Atmel ICE debuggers we use a "GDB server" so that we can connect to the microcontroller with GDB. For the MPLAB Snap or PICkit 4 we use Microchip's debugger, MDB.
-
-### Atmel-ICE and Xplained Pro Boards
-
-The Atmel-ICE debugger and the Atmel Embedded Debugger (EDBG) on the SAMD21 Xplained Pro board can be used with OpenOCD to provide a GDB server. Theses programmers are compliant with ARM's standard CMSIS-DAP interface for Cortex microcontroller programmers.
-
-#### Linux
-
-The best way to get OpenOCD on Windows is through your distributions repositories. In the unlikely event that the version of OpenOCD in your distributions repositories does not come built with CMSIS-DAP support you can build it yourself (see the Building from Source section below).
-
-On Linux, you may encounter the error `Error: unable to open CMSIS-DAP device`. This is likely caused by a permissions problem. To test, you could try running OpenOCD as root. It is also possible (and a good idea) to set up udev rules so that the CMSIS-DAP device can be accessed without root privileges. It is easiest to use the udev rules supplied by the OpenOCD project, which are available in their repository [here](https://sourceforge.net/p/openocd/code/ci/master/tree/contrib/60-openocd.rules). The rules file should be placed in `/etc/udev/rules.d` and you may need to reboot or run  `udevadm control --reload-rules` and reconnect the debugger before the new rules take effect. Your user may need to be in the group `plugdev` in order to make use of OpenOCD without root.
-
-#### macOS
-
-OpenOCD is available through MacPorts and Homebrew. If you are installing it through MacPorts make sure to specify the `cmsis` variant so that OpenOCD will be compiled with support for CMSIS-DAP devices included (install with `port install openocd +cmsis`). If you do not have MacPorts or Homebrew it is possible to build from source (see the Building from Source section below).
-
-#### Building From Source
-
-The OpenOCD source can be downloaded [here](https://sourceforge.net/projects/openocd/files/latest/download). Once the archive is downloaded, run the following commands from the folder that the archive is in to build and install OpenOCD.
-
-```bash
-tar -xf openocd-0.10.0.tar.bz2
-cd openocd-0.10.0
-./configure --enable-cmsis_dap --enable-jlink
-make
-sudo make install
+```
+apt install gcc-arm-none-eabi binutils-arm-none-eabi libnewlib-arm-none-eabi gdb-multiarch openocd git build-essential sed
 ```
 
-At the end of the configure script a table is printed out. Make sure that there is a "yes" beside "CMSIS-DAP Compliant Debugger" and "SEGGER J-Link Programmer". If there isn't, there is probably a library missing, you may need to look back through to output of the configure script to find out what it is.
+##### openSUSE Tumbleweed
 
-#### Windows
+```
+zypper install cross-arm-none-gcc9 cross-arm-binutils cross-arm-none-newlib-devel gdb openocd git make sed
+```
 
-The GNU MCU Eclipse project provides a Windows build of OpenOCD which can be found at [this](https://github.com/gnu-mcu-eclipse/openocd/releases) page. Once downloaded and extracted, OpenOCD can be placed anywhere you wish as long as there are no spaces in the path to `openocd.exe`. This means that the `OpenOCD` folder in the provided archive must be moved somewhere outside of the `GNU MCU Eclipse` folder that it comes in.
+On openSUSE Leap the version available version of GCC will likely be older. For instance on openSUSE Leap 15.1 the package is `cross-arm-none-gcc7`.
 
-### Segger J-Link
+##### Arch Linux
 
-Segger J-Link debuggers can be used with OpenOCD, which is can be installed by following the instructions in the above section on the Atmel-ICE and Xplained Pro boards (including adding the correct udev rules if using Linux).
+```
+pacman -S arm-none-eabi-gcc arm-none-eabi-binutils arm-none-eabi-gdb arm-none-eabi-newlib openocd git make sed
+```
 
-On Windows, it is necessary to ensure that the J-Link adapter is using the WinUSB driver before it can be used with OpenOCD. This can be done with a tool called Zadig, which is available [here](https://zadig.akeo.ie). When the J-Link device is connected it is possible to open Zadig, select "J-Link" from Zadig's menu (it may be necessary to check "List All Devices" in the Options menu) and click the "Replace Driver" button to switch to the WinUSB driver. OpenOCD will then be able to communicate with the J-Link device. Note that the J-Link device will no longer work with the original Segger J-Link software. To make the programmer work with the J-Link software again the J-link software must be reinstalled (at which point the programmer will no longer work with OpenOCD).
+##### Other Distributions
 
-Sometimes the Segger J-Link tools can be unreliable when used with OpenOCD (particularly on Windows). If is also possible to use Segger's own GDB server, which works better in some circumstances. The J-Link GDB server is available as part of the "J-Link Software and Documentation Pack" at [this](https://www.segger.com/downloads/jlink/) site.
+Other distributions will have similarly named packages. It is a good idea to search the repositories for 'arm-none' to find all of the toolchain components which are available.
 
-### MPLAB Snap and PICkit 4
+### macOS
 
-The Microchip debuggers are not compatible with OpenOCD. This means that it is not currently possible to use the Microchip debuggers with GDB. Instead, we use Microchip's MDB, which is "modelled after" GDB. MDB is available as part of Microchip's MPLAB X IDE, which can be found [here](https://www.microchip.com/mplab/mplab-x-ide). When installing MPLAB X, you may want to install the MPLAB IPE (Integrated Programming Environment) as well as the IDE, the IPE provides a graphical user interface over MDB for programming chips with Microchip tools.
+On macOS all of the required software can be installed through MacPorts. To do so, you can use the following command:
 
-## Git
+```
+port install arm-none-eabi-gcc arm-none-eabi-binutils arm-none-eabi-gcc openocd +cmsis
+```
 
-#### Linux
+macOS ships with sed. Git and Make are included with the Xcode command line tools.
 
-Git will be available in your distributions repositories.
+### Windows
 
-#### macOS
+While all of the required software is available natively, our makefile does not currently support Windows. The recommended way to setup a development environment on Windows is by using the Windows Subsystem for Linux. All of the tools except for OpenOCD should be installed inside the Windows Subsystem for Linux and the repository should be cloned somewhere that is accessible to the subsystem, it generally works best to clone the repository somewhere that is also accessible to Windows software so that the OpenOCD configuration files can be used.
 
-Git is included with Apple's developer tools installation, which comes with Xcode. Xcode is available [on the Mac App Store](https://apps.apple.com/ca/app/xcode/id497799835).
+A binary release of OpenOCD for Windows is available [here](http://www.freddiechopin.info/en/download/category/4-openocd). An OpenOCD server can be run on Windows and connected to by an instance of GDB running within the Windows Subsystem for Linux.
 
-There are also graphical frontends available for Git such as [GitHub Desktop](https://desktop.github.com).
+## Step by Step Instructions
 
-#### Windows
+### Windows
 
-Git is available for Windows [here](https://git-scm.com/downloads).
+In order to get all of the required tools working under Windows we use the Windows Subsystem for Linux, which allows Windows to run Linux software.
 
-There are also graphical frontends available for Git such as [GitHub Desktop](https://desktop.github.com).
+Follow the instruction from Microsoft [here](https://docs.microsoft.com/en-us/windows/wsl/install-win10) to install the Windows Subsystem for Linux. After the feature is enabled, you will be able to install a Linux distribution from the Microsoft store, searching for "Linux" should bring you to a page that shows all of the avaliable distributions, you can choose any Linux distribution you want. If you are not sure which distribution to use, Ubuntu is usually a good option for beginners.
+
+##### Git and Make
+
+Git and Make will be available in the repositories of the distribution you choose. How exactly to install them will differ slightly by distribution, here's how to do it for some of the more common ones:
+
+openSUSE or SUSE Linux Enterprise:
+
+```
+sudo zypper install git make
+```
+
+Debian, Ubuntu, Kali or Pengwin:
+
+```
+sudo apt install git make
+```
+
+Fedora:
+
+```
+sudo dnf install git make
+```
+
+Alpine Linux:
+
+```
+sudo apk add git make
+```
+
+##### ARM Toolchain
+
+ARM provides a suitable toolchain which can be downloaded [here](https://www.microchip.com/mplab/avr-support/avr-and-arm-toolchains-c-compilers). Once downloaded, the tar archive can be extracted from within the Windows Subsystem for Linux and the toolchain folder can be moved to a convenient location. Note that the Windows `C` drive is accessible from within Linux as `/mnt/c`.
+
+To quickly downloading and instal the toolchain you can run the following commands from within the Windows Subsystem for Linux:
+
+```sh
+cd ~/Downloads
+wget https://armkeil.blob.core.windows.net/developer/Files/downloads/gnu-rm/9-2019q4/RC2.1/gcc-arm-none-eabi-9-2019-q4-major-x86_64-linux.tar.bz2
+tar -xf gcc-arm-none-eabi-9-2019-q4-major-x86_64-linux.tar.bz2
+sudo mv gcc-arm-none-eabi-9-2019-q4-major /opt/cortex-toolchain
+rm gcc-arm-none-eabi-9-2019-q4-major-x86_64-linux.tar.bz2
+```
+
+This will install the toolchain to `/opt/cortex-toolchain`, the tools will be located in the folder `/opt/cortex-toolchain/bin`. You can check that the toolchain is installed properly by running `/opt/cortex-toolchain/bin/arm-none-eabi-gcc --version`. 
+
+##### OpenOCD
+
+You can find a Windows binary of OpenOCD [here](http://www.freddiechopin.info/en/download/category/4-openocd). Once downloaded and extracted, OpenOCD can be placed anywhere you wish.
+
+### USB Driver for Segger J-Link
+
+On Windows, it is necessary to ensure that the J-Link adapter is using the WinUSB driver before it can be used with OpenOCD. This can be done with a tool called Zadig, which is available [here](https://zadig.akeo.ie/). When the J-Link device is connected it is possible to open Zadig, select "J-Link" from Zadig's menu (it may be necessary to check "List All Devices" in the Options menu) and click the "Replace Driver" button to switch to the WinUSB driver. OpenOCD will then be able to communicate with the J-Link device.
+
+### macOS
+
+The toolchain for macOS can be installed with MacPorts, which is a package manager and software repository for macOS. To install MacPorts follow the [instructions from the MacPorts website](https://www.macports.org/install.php).
+
+Once MacPorts is installed, to install the required tools run the following command:
+
+```
+sudo port install arm-none-eabi-gcc arm-none-eabi-binutils arm-none-eabi-gcc openocd +cmsis
+```
+
+Git and Make are available for macOS as part of the Xcode command line tools. The process for installing the Xcode command line tools is detailed [here](https://guide.macports.org/#installing.xcode) as part of the process for installing MacPorts.
+
+## Other Tools
+
+There are a couple of other tools which you may want, depending on what programmer you are using.
+
+### Segger J-Link Software
+
+Sometimes Segger J-Link debuggers can be unreliable when used with OpenOCD (particularly on Windows). If is possible to use Segger's own GDB server instead of OpenOCD, which works better in some circumstances. The J-Link GDB server is available as part of the "J-Link Software and Documentation Pack" at [this](https://www.segger.com/downloads/jlink/) site.
+
+Note that on Window if you switch the driver used for the J-Link, as described [above](#usb-driver-for-segger-j-link), the Segger J-Link GDB serve will not work. To get the J-Link GDB server working you will need to run its installer again.
+
+### MDB
+
+Microchip PICkit 4 and MPLAB snap debuggers can be used to program the microcontroller, but are not compatible with OpenOCD. This means that it is not currently possible to use the Microchip debuggers with GDB. Instead, we use Microchip's MDB, which is modelled after GDB. MDB is available as part of Microchip's MPLAB X IDE, which can be found [here](https://www.microchip.com/mplab/mplab-x-ide). When installing MPLAB X, you may want to install the MPLAB IPE (Integrated Programming Environment) as well as the IDE, the IPE provides a graphical user interface over MDB for programming chips with Microchip tools.
+
+### GitHub Desktop
+
+If you are not comfortable with using Git from the command line and would prefer a graphical interface, you can try GitHubs graphical Git client, [GitHub Desktop](https://desktop.github.com).
+
+### Remote - WSL for VS Code
+
+If you are familiar with VS Code on Windows and would like to use it for the CU InSpace avionics software, you can use the [Remote - WSL](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl) extension to access the Windows Subsystem for Linux's shell from within VS Code.
