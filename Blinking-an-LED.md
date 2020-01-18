@@ -15,7 +15,7 @@ The CU InSpace code is split into a number of modules. Each module provides a se
 
 We need to create new two files in the `src` directory of the CU InSpace repository for our module, `blinky.c` and `blinky.h`. The C file contains all of the functionality of the module, the header file (`blinky.h`) contains information about the module which needs to be accessible to other parts of the code. Our header file will contain a declaration for each of our module's functions.
 
-Before, we write any of the code though, there are a few formalities that needed in every file. Firstly, our [coding standards](https://github.com/CarletonURocketry/guides-and-manuals/blob/master/cuis-coding-standards.txt)  specify that every file must start with a comment in a certain format which gives some information about the file. The comment for `blinky.h` should look like this:
+Before, we write any of the code though, there are a few formalities that needed in every file. Firstly, our [coding standards](https://github.com/CarletonURocketry/guides-and-manuals/blob/master/coding-standards.md)  specify that every file must start with a comment in a certain format which gives some information about the file. The comment for `blinky.h` should look like this:
 
 ```c
 /**
