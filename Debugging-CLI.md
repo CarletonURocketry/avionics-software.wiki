@@ -39,11 +39,11 @@ On Windows, you can use putty to access the command line interface. You can get 
 
 To find out which COM port the MCU board shows up as, open Device Manager and then connect the MCU board. Look for a new item to show up under the Ports (COM & LPT) section, as shown in the image below.
 
-![Devce-Manager](Images/Device-Manager.png)
+<figure style="text-align: center"><img src="Images/Device-Manager.png"/></figure>
 
 Once you have identified the port, you can connect to it with Putty by choosing Serial as the connection type within Putty and entering the COM port name in the Serial Line field. The speed and other serial settings to not matter.
 
-![Putty](Images/Putty.png)
+<figure style="text-align: center"><img src="Images/Putty.png" width="400px"/></figure>
 
 #### UART
 
