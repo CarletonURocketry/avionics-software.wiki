@@ -120,7 +120,7 @@ This will install the toolchain to `/opt/cortex-toolchain`, the tools will be lo
 
 ##### OpenOCD
 
-You can find a Windows binary of OpenOCD [here](http://www.freddiechopin.info/en/download/category/4-openocd). Once downloaded and extracted, OpenOCD can be placed anywhere you wish.
+You can find a Windows binary of OpenOCD [here](Software/openocd-0.10.0.zip). Once downloaded and extracted, OpenOCD can be placed anywhere you wish.
 
 ### USB Driver for Segger J-Link
 
