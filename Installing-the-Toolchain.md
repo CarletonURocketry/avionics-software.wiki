@@ -26,7 +26,7 @@ If the binaries for ARM toolchain you wish to use are not on your PATH, you can 
 
 On Linux, all of the required tools should be available from your distribution's repositories. The exact packages required to install all of the toolchain requirements differ, but here are a few examples for popular distributions:
 
-##### Ubuntu
+##### Debian / Ubuntu
 
 ```
 apt install gcc-arm-none-eabi binutils-arm-none-eabi libnewlib-arm-none-eabi gdb-multiarch openocd git build-essential sed
