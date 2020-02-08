@@ -26,13 +26,30 @@ If the binaries for ARM toolchain you wish to use are not on your PATH, you can 
 
 On Linux, all of the required tools should be available from your distribution's repositories. The exact packages required to install all of the toolchain requirements differ, but here are a few examples for popular distributions:
 
-##### Debian / Ubuntu
+##### _udev_ rule for j-link connector
+Some Linux distos do not allow non-root users to connect to the j-link connector. This error looks like this:
+```
+$ openocd -f openocd-jlink.cfg 
+Open On-Chip Debugger 0.10.0
+adapter speed: 400 kHz
+cortex_m reset_config sysresetreq
+Warn : Failed to open device: LIBUSB_ERROR_ACCESS.
+Info : No device selected, using first device.
+Error: No J-Link device found.
+```
+To fix this you must add a _udev_ rule:
+```
+ACTION=="add", SUBSYSTEM=="usb", ATTR{product}=="J-Link", ATTR{manufacturer}=="SEGGER", GROUP="jlink", MODE="0660"
+```
+to `/etc/udev/rules.d/40-jlink.rules` then creating a group by running `sudo groupadd jlink` that the user can join to gain access to the connector by running `usermod -aG jlink $USER`. You will need to logging out and logging back in to refresh the user groups. You can run `groups` to see if you're part of the group.
+
+#### Debian / Ubuntu
 
 ```
 apt install gcc-arm-none-eabi binutils-arm-none-eabi libnewlib-arm-none-eabi gdb-multiarch openocd git build-essential sed
 ```
 
-##### openSUSE Tumbleweed
+#### openSUSE Tumbleweed
 
 ```
 zypper install cross-arm-none-gcc9 cross-arm-binutils cross-arm-none-newlib-devel gdb openocd git make sed
@@ -40,15 +57,16 @@ zypper install cross-arm-none-gcc9 cross-arm-binutils cross-arm-none-newlib-deve
 
 On openSUSE Leap the version available version of GCC will likely be older. For instance on openSUSE Leap 15.1 the package is `cross-arm-none-gcc7`.
 
-##### Arch Linux
+#### Arch Linux
+Arch Linux need a _udev_ rule to run openocd with the j-link connector without root access. See [adding a _udev_ rule for j-link connector](#udev-rule-for-j-link-connector-udev)
 
 ```
 pacman -S arm-none-eabi-gcc arm-none-eabi-binutils arm-none-eabi-gdb arm-none-eabi-newlib openocd git make sed
 ```
 
-##### Other Distributions
+#### Other Distributions
 
-Other distributions will have similarly named packages. It is a good idea to search the repositories for 'arm-none' to find all of the toolchain components which are available.
+Other distributions will have similarly named packages. It is a good idea to search the repositories for 'arm-none' to find all of the toolchain components which are available. You might need to [add a _udev_ rule for j-link connector](#udev-rule-for-j-link-connector-udev) to work without root.
 
 ### macOS
 
