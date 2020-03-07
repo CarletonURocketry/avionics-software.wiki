@@ -24,4 +24,5 @@ Welcome to the CU InSpace avionics wiki!
 #### Third Party Documentation
 
 * [List of datasheets](Data-Sheets)
+* [SD Card Physical Layer Specification](https://users.ece.utexas.edu/~valvano/EE345M/SD_Physical_Layer_Spec.pdf)
 
