@@ -35,6 +35,10 @@ GNSS module
   * [Lo-Ra Designer’s Guide](https://www.semtech.com/uploads/documents/LoraDesignGuide_STD.pdf)
   * [Lo-Ra Low Energy Design](https://www.semtech.com/uploads/documents/LoraLowEnergyDesign_STD.pdf)
 
+### SKY13414
+Antenna switch for main radio board
+  * [Data Sheet](https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/701-800/SKY13414_485LF_201689J.pdf)
+
 ### RFM69HCW
 915 MHz radio
 
