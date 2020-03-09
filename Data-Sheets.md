@@ -7,7 +7,7 @@ Main avionics controller
 
 ### ATtiny1616
 Main body temperature sensing controller
-  * [Data Sheet](http://ww1.microchip.com/downloads/en/DeviceDoc/ATtiny3216_ATtiny1616-data-sheet-40001997B.pdf)
+  * [Data Sheet](http://ww1.microchip.com/downloads/en/DeviceDoc/ATtiny1616-3216-DataSheet-DS40001997C.pdf)
 
 # Sensors
 ### TE Connectivity MS5611/MS5607
