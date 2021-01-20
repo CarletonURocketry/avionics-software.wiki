@@ -63,7 +63,8 @@ The asynchronous serial driver is the easiest of the serial interface drivers to
 The `init` function for the driver is defined in `sercom-uart.h` as follows:
 
 ```c
-extern void init_sercom_uart(struct sercom_uart_desc_t *descriptor, Sercom *sercom, 																 uint32_t baudrate, uint32_t core_freq,
+extern void init_sercom_uart(struct sercom_uart_desc_t *descriptor, Sercom *sercom, 																 
+                             uint32_t baudrate, uint32_t core_freq,
                              uint32_t core_clock_mask, int8_t dma_channel,
                              uint8_t echo);
 ```
