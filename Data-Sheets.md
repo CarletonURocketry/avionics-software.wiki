@@ -3,10 +3,10 @@
 
 Main avionics controller
 
-- [SAM D5x/E5x Family Complete Datasheet](http://www.microchip.com/ds60001507)
-  - [SAM D21/DA1 Family Silicon Errata and Data Sheet Clarification](http://www.microchip.com/ds80000748)
-  - [Cortex-M4 Devices Generic User Guide](https://documentation-service.arm.com/static/5f2ac76d60a93e65927bbdc5?token=)
-  - [ARM Cortex-M for Beginners](https://community.arm.com/cfs-file/__key/telligent-evolution-components-attachments/01-2142-00-00-00-00-52-96/White-Paper-_2D00_-Cortex_2D00_M-for-Beginners-_2D00_-2016-_2800_final-v3_2900_.pdf)
+  * [SAM D5x/E5x Family Complete Datasheet](http://www.microchip.com/ds60001507)
+  * [SAM D21/DA1 Family Silicon Errata and Data Sheet Clarification](http://www.microchip.com/ds80000748)
+  * [Cortex-M4 Devices Generic User Guide](https://documentation-service.arm.com/static/5f2ac76d60a93e65927bbdc5?token=)
+  * [ARM Cortex-M for Beginners](https://community.arm.com/cfs-file/__key/telligent-evolution-components-attachments/01-2142-00-00-00-00-52-96/White-Paper-_2D00_-Cortex_2D00_M-for-Beginners-_2D00_-2016-_2800_final-v3_2900_.pdf)
 
 ### ATSAMD21J18A
 
@@ -67,13 +67,13 @@ Antenna switch for main radio board
 
 SPI CAN Controller
 
-- [Data Sheet](https://www.microchip.com/ds20006027)
+  * [Data Sheet](https://www.microchip.com/ds20006027)
 
 ### ATA6561
 
 CAN Transceiver
 
-- [Data Sheet](http://www.microchip.com/ds20005991)
+  * [Data Sheet](http://www.microchip.com/ds20005991)
 
 ## Misc.
 
@@ -81,5 +81,5 @@ CAN Transceiver
 
 IO Expander
 
-- [Data Sheet](https://ww1.microchip.com/downloads/en/DeviceDoc/20001952C.pdf)
+  * [Data Sheet](https://ww1.microchip.com/downloads/en/DeviceDoc/20001952C.pdf)
 
