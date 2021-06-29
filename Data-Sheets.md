@@ -1,15 +1,20 @@
 # Microcontrollers
+### ATSAME54P20A
+
+Main avionics controller
+
+- [SAM D5x/E5x Family Complete Datasheet](http://www.microchip.com/ds60001507)
+  - [SAM D21/DA1 Family Silicon Errata and Data Sheet Clarification](http://www.microchip.com/ds80000748)
+  - [Cortex-M4 Devices Generic User Guide](https://documentation-service.arm.com/static/5f2ac76d60a93e65927bbdc5?token=)
+  - [ARM Cortex-M for Beginners](https://community.arm.com/cfs-file/__key/telligent-evolution-components-attachments/01-2142-00-00-00-00-52-96/White-Paper-_2D00_-Cortex_2D00_M-for-Beginners-_2D00_-2016-_2800_final-v3_2900_.pdf)
+
 ### ATSAMD21J18A
+
 Main avionics controller
   * [SAM D21/DA1 Family Complete Datasheet](http://www.microchip.com/ds40001882)
   * [SAM D21/DA1 Family Silicon Errata and Data Sheet Clarification](http://www.microchip.com/ds80000760)
   * [Cortex-M0+ Devices Generic User Guide](http://infocenter.arm.com/help/topic/com.arm.doc.dui0662b/DUI0662B_cortex_m0p_r0p1_dgug.pdf)
   * [ARM Cortex-M for Beginners](https://community.arm.com/cfs-file/__key/telligent-evolution-components-attachments/01-2142-00-00-00-00-52-96/White-Paper-_2D00_-Cortex_2D00_M-for-Beginners-_2D00_-2016-_2800_final-v3_2900_.pdf)
-
-### ATtiny1616
-Main body temperature sensing controller
-  * [Complete Datasheet](http://www.microchip.com/ds40002204)
-  * [Silicon Errata and Data Sheet Clarification](http://www.microchip.com/ds80000886)
 
 # Sensors
 ### TE Connectivity MS5611/MS5607
@@ -25,9 +30,18 @@ Inertial measurement unit
 
 ### Sierra Wireless XM1110
 GNSS module
-  * The documentation for this part is not publicly linked on the manufacturer’s website. Iff you are a CU InSpace member who needs this documentation please contact Samuel Dewan (samuel.dewan@carleton.ca)
+  * The documentation for this part is not publicly linked on the manufacturer’s website. You will need to make an account with Sierra Wireless to access it.
+
+### Honeywell HSCMAND060PA3A3
+
+Pressure sensor used for Pitot tube
+
+- [HSC Series Page](https://sps.honeywell.com/us/en/products/sensing-and-iot/sensors/pressure-sensors/board-mount-pressure-sensors/trustability-hsc-series)
+- [HSC Series Datasheet](https://prod-edam.honeywell.com/content/dam/honeywell-edam/sps/siot/en-us/products/sensors/pressure-sensors/board-mount-pressure-sensors/trustability-hsc-series/documents/sps-siot-trustability-hsc-series-high-accuracy-board-mount-pressure-sensors-50099148-a-en-ciid-151133.pdf)
+- [I2C Communications with Honeywell Digital Output Pressure Sensors](https://prod-edam.honeywell.com/content/dam/honeywell-edam/sps/siot/en-us/products/sensors/pressure-sensors/board-mount-pressure-sensors/common/documents/sps-siot-i2c-comms-digital-output-pressure-sensors-tn-008201-3-en-ciid-45841.pdf)
 
 # Radios
+
 ### Microchip RN2483
 413 MHz radio
 
@@ -46,3 +60,26 @@ Antenna switch for main radio board
 
   * [Data Sheet](https://cdn.sparkfun.com/datasheets/Wireless/General/RFM69HCW-V1.1.pdf)
   * [SX1231 UHF Transceiver IC](https://www.semtech.com/products/wireless-rf/fsk-transceivers/sx1231#download-resources)
+
+### CAN
+
+### MCP2518FD
+
+SPI CAN Controller
+
+- [Data Sheet](https://www.microchip.com/ds20006027)
+
+### ATA6561
+
+CAN Transceiver
+
+- [Data Sheet](http://www.microchip.com/ds20005991)
+
+## Misc.
+
+### MCP23S17
+
+IO Expander
+
+- [Data Sheet](https://ww1.microchip.com/downloads/en/DeviceDoc/20001952C.pdf)
+
