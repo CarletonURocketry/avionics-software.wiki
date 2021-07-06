@@ -19,7 +19,8 @@ Welcome to the CU InSpace avionics wiki!
 
 - [Using the Debugging Command Line](Debugging-CLI)
 - [Guides and Manuals Repository (contains coding standards and Git guide)](https://github.com/CarletonURocketry/guides-and-manuals)
-- [MCU Board Pinout Summary](Documents/MCU-Board-Pinout-Summary.pdf)
+- [MCU Board Pinout Summary (SAMD21)](Documents/MCU-Board-Pinout-Summary.pdf)
+- [Big MCU Board Pinout Summary (SAME54)](Documents/Big-MCU-Board-Pinout-Summary.pdf)
 
 #### Third Party Documentation
 
