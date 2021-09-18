@@ -3,12 +3,18 @@
 To compile the avionics software, from within the repository folder run:
 
 ```sh
+make build
+```
+
+If your toolchain is not on your path you will need to tell `make` where it is located. You can do that by specifying the `CORTEX_TOOLCHAIN_BIN` variable when calling `make`, like this:
+
+```bash
 make build CORTEX_TOOLCHAIN_BIN=<location_of_toolchain_binaries>
 ```
 
-Replace `<location_of_toolchain_binaries>` with the path to the `bin` folder of your arm-none-eabi-gcc toolchain installation from earlier in the document. If arm-none-eabi-gcc is on your PATH you can just run `make build` without specifying any variables.
+Replace `<location_of_toolchain_binaries>` with the path to the `bin` folder of your arm-none-eabi-gcc toolchain installation.
 
-This command will create an obj folder. In this folder an object file and assembly listing for each source file will be created as well as a file called main.elf which is the binary to be loaded onto the microcontroller.
+This command will create an obj folder. In this folder an object file and assembly listing for each source file will be created as well as a file called `main.elf` which is the binary to be loaded onto the microcontroller.
 
 In order to speed up the build process, especially when building the entire project from scratch, you can use the `-j <number of threads>` flag with `make build` to compile multiple files concurrently. A good rule of thumb for how many threads to use is twice the number of CPU cores that your computer has. If you use `-j` without a number there will be no limit to the number of threads that `make` creates, which usually works fairly well.
 
@@ -16,6 +22,16 @@ To delete everything in the object folder in order to do a fresh build, you can 
 
 ```sh
 make clean
+```
+
+#### Boards and Variants
+
+The avionics software can be build for a number of different boards and to fill a number of different roles. Supported boards include the revision A and revision B microcontroller boards (`mcu/rev_a` and `mcu/rev_b`) and the revision A SAME54 microcontroller board (`big_mcu/rev_a`). Supported roles include a test roll, the rocket roll and the ground station roll.
+
+By default the software will be built for the revision A microcontroller board with the test roll, but this can be changed by specifying the `BOARD` and/or `VARIANT` variables when calling `make`. For example, to build the rocket software for the SAME54 microcontroller board you would run the following command:
+
+```bash
+make build BOARD=big_mcu/rev_a VARIANT=rocket
 ```
 
 ### Programming the Microcontroller
@@ -27,6 +43,8 @@ The makefile is able to automatically start GDB and OpenOCD when using a CMSIS c
 ```sh
 make debug CORTEX_TOOLCHAIN_BIN=<location_of_toolchain_binaries> OPENOCD_PATH=<path_to_openocd_binary> OPENOCD_INTERFACE=<cmsis/jlink>
 ```
+
+You will also need to add the correct `BOARD` and `VARIANT` variable specifications.
 
 Replace `<location_of_toolchain_binaries>` with the path to the `bin` folder of your arm-none-eabi-gcc toolchain installation (e.g. `/opt/sam-toolchain/bin`). The `CORTEX_TOOLCHAIN_BIN` variable can be omitted from the command if arm-none-eabi-gdb is on your PATH.
 
@@ -48,10 +66,16 @@ To exit GDB, press Ctrl+C to halt the microcontroller and run the `quit` command
 
 Rarely, the Segger J-Link tools can be unstable when used with OpenOCD. If this happens, it may be worthwhile to try using Segger's own GDB server. The J-Link GDB server is available as part of the "J-Link Software and Documentation Pack" at [this](https://www.segger.com/downloads/jlink/) site.
 
-After starting the J-Link GDB server application, in the Config window choose the option to connect to the J-Link device over USB. The target device is an ATSAMD21J18 and is Little Endian. The target interface is SWD. The command line options should look like this:
+After starting the J-Link GDB server application, in the Config window choose the option to connect to the J-Link device over USB. The target device on the revision A and B MCU boards is an ATSAMD21J18 and is Little Endian. The target interface is SWD. The command line options should look like this:
 
 ```
 -select USB -device ATSAMD21J18 -endian little -if SWD -speed 4000 -noir -LocalhostOnly
+```
+
+For the newer Big-MCU board the target device is an ATSAME54P20A and the follow command line options should be used.
+
+```
+-select USB -device ATSAME54P20A -endian little -if SWD -speed 4000 -noir -LocalhostOnly
 ```
 
 Once the J-Link GDB Server is running, start GDB with the following command:
@@ -118,7 +142,9 @@ The project can be debugged while running with GDB. To halt the program while it
 | `disable <breakpoint_number>` | Disable a breakpoint                                         |
 | `delete <breakpoint_number>`  | Delete a breakpoint                                          |
 
-Note that the SAM D21 microcontroller only has support for four hardware breakpoints and two hardware watchpoints. If you need more, a software breakpoint can be inserted anywhere in the code with the following inline assembly:
+You can find a reference sheet with many more useful GDB commands [here](https://users.ece.utexas.edu/~adnan/gdb-refcard.pdf).
+
+Note that the SAM D21 microcontroller only has support for four hardware breakpoints and two hardware watchpoints. The SAM E54 supports 6 breakpoints and 4 watchpoints.  If you need more, a software breakpoint can be inserted anywhere in the code with the following inline assembly:
 
 ```c
 __asm__ __volatile__ ("bkpt #0");
