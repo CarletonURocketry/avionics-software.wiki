@@ -40,6 +40,13 @@ Pressure sensor used for Pitot tube
 - [HSC Series Datasheet](https://prod-edam.honeywell.com/content/dam/honeywell-edam/sps/siot/en-us/products/sensors/pressure-sensors/board-mount-pressure-sensors/trustability-hsc-series/documents/sps-siot-trustability-hsc-series-high-accuracy-board-mount-pressure-sensors-50099148-a-en-ciid-151133.pdf)
 - [I2C Communications with Honeywell Digital Output Pressure Sensors](https://prod-edam.honeywell.com/content/dam/honeywell-edam/sps/siot/en-us/products/sensors/pressure-sensors/board-mount-pressure-sensors/common/documents/sps-siot-i2c-comms-digital-output-pressure-sensors-tn-008201-3-en-ciid-45841.pdf)
 
+### Kionix KX134-1211
+
+Higher speed and larger range accelerometer located on Big-MCU board.
+
+- [Product Page](https://www.kionix.com/product/KX134-1211) (has links to most related documents)
+- [AN097 - Getting Started with Advanced Data Path](https://kionixfs.kionix.com/en/document/AN097-Getting-Started-with-Advanced-Data-Path.pdf) (not linked on product page, could be useful)
+
 # Radios
 
 ### Microchip RN2483
@@ -82,4 +89,24 @@ CAN Transceiver
 IO Expander
 
   * [Data Sheet](https://ww1.microchip.com/downloads/en/DeviceDoc/20001952C.pdf)
+
+### DS2482-100
+
+1-Wire Master on MCU and Big-MCU boards.
+
+- [Data Sheet](https://datasheets.maximintegrated.com/en/ds/DS2482-100.pdf)
+- [AN: How To Use The DS2482 I²C 1-Wire Master](https://www.maximintegrated.com/en/design/technical-documents/app-notes/3/3684.html)
+- [AN: Understanding And Configuring The DS2483 1-Wire Master](https://www.maximintegrated.com/en/appnotes/5273)
+
+### DS2431
+
+1-Wire EEPROM used for board identification.
+
+- [Data Sheet](https://datasheets.maximintegrated.com/en/ds/DS2431.pdf)
+
+### INR18650-35E
+
+18650 Battery.
+
+- [Data Sheet](https://www.orbtronic.com/content/samsung-35e-datasheet-inr18650-35e.pdf)
 
