@@ -150,6 +150,6 @@ Note that the SAM D21 microcontroller only has support for four hardware breakpo
 __asm__ __volatile__ ("bkpt #0");
 ```
 
-**NOTE:** It is important that software breakpoints are removed as soon as they are no longer needed. They should not be committed to the repository because when a breakpoint instruction left in the code is executed when a debugger is not attached to the microcontroller will result in a hard fault.
+**NOTE:** It is important that software breakpoints are removed as soon as they are no longer needed. They should not be committed to the repository because if a breakpoint instruction left in the code is executed when a debugger is not attached to the microcontroller a hard fault will occur.
 
-It is also theoretically possible to debug with MDB. In practice this is very difficult and many features do not work at all. If you want to try it you can find the documentation for MDB [here](http://ww1.microchip.com/downloads/en/DeviceDoc/50002102D.pdf).
+It is also theoretically possible to debug with MDB. In practice this is very difficult and many features do not work at all. If you want to try it you can find the documentation for MDB [here](http://www.microchip.com/50002102).
