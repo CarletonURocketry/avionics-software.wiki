@@ -8,7 +8,7 @@ The command line interface can be configured to be accessible via USB or via any
 
 #### USB
 
-In order to make the debugging command line available over a USB serial interface, in your configuration header file you must enable a USB CDC interface and configure the console to use that interface. The required sections of the configuration file look something like this:
+In order to make the debugging command line available over a USB serial interface, in your variant configuration header file you must enable a USB CDC interface and configure the console to use that interface. The required sections of the variant configuration file look something like this:
 
 ```c
 
@@ -47,7 +47,7 @@ Once you have identified the port, you can connect to it with Putty by choosing 
 
 #### UART
 
-To make the UART available via one of the UARTs on the MCU board, the console configuration header section should look like this:
+To make the CLI available via one of the UARTs on the MCU board, the console section of the variant configuration header section should look something like this:
 
 ```c
 // Console
@@ -67,7 +67,7 @@ New commands can be added to the debugging interface in `debug-commands.c`. Ever
 
 Command functions are provided arguments and a console descriptor which they can use to print. The arguments provided to the function are space delimited. The first argument is always the command name.
 
-Here is an example of a command that echos it's arguments:
+Here is an example of a command that echos its arguments:
 
 ```c
 #define DEBUG_ECHO_NAME  "echo"
@@ -88,5 +88,3 @@ The command must also be added to the list of debugging commands, which is at th
 ```c
 {.func = debug_echo, .name = DEBUG_ECHO_NAME, .help_string = DEBUG_ECHO_HELP}
 ```
-
-Finally, when a new command is added `debug_commands_num_funcs` must be incremented so that it always matches the number of commands in `debug_commands_funcs[]`.
