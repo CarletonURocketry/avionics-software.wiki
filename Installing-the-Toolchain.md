@@ -147,7 +147,7 @@ Git and Make will be available in the repositories of the distribution you choos
 openSUSE or SUSE Linux Enterprise:
 
 ```
-sudo zypper install git make
+sudo zypper install git make libncurses5
 ```
 
 Debian, Ubuntu, Kali or Pengwin:
