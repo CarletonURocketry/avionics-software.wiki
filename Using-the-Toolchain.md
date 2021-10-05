@@ -1,5 +1,7 @@
 ## Building the Project
 
+**Note:** Before following the instructions on this page you will need to have cloned the avionics software Git repository as described on the [getting started page](Getting-Started).
+
 To compile the avionics software, from within the repository folder run:
 
 ```sh

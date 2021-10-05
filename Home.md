@@ -3,7 +3,7 @@ Welcome to the CU InSpace avionics wiki!
 ### Getting Started
 
 * [Summary of Avionics Requirements (PDF slideshow)](Documents/Avionics-Reqs-Summary.pdf)
-* [Guide to Getting Setup for Developing the CU InSpace Avionics Firmware](Getting-Started)
+* [Getting Started](Getting-Started)
 * [Installing the ARM toolchain](Installing-The-Toolchain)
 * [Using the ARM toolchain](Using-The-Toolchain)
 * [Blinking an LED](Blinking-an-LED)

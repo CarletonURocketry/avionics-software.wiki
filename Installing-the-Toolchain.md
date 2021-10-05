@@ -132,7 +132,7 @@ The ARM toolchain installer puts the toolchain in /Applications/ARM. When buildi
 
 While all of the required software is available natively, our makefile does not currently support Windows. The recommended way to setup a development environment on Windows is by using the Windows Subsystem for Linux. All of the tools except for OpenOCD should be installed inside the Windows Subsystem for Linux and the repository should be cloned somewhere that is accessible to the subsystem, it generally works best to clone the repository somewhere that is also accessible to Windows software so that the OpenOCD configuration files can be used.
 
-A binary release of OpenOCD for Windows is available [here](http://www.freddiechopin.info/en/download/category/4-openocd). An OpenOCD server can be run on Windows and connected to by an instance of GDB running within the Windows Subsystem for Linux.
+A binary release of OpenOCD for Windows is available [here](https://github.com/openocd-org/openocd/releases). An OpenOCD server can be run on Windows and connected to by an instance of GDB running within the Windows Subsystem for Linux.
 
 #### Step by Step Instructions
 
@@ -188,6 +188,10 @@ This will install the toolchain to `/opt/cortex-toolchain`, the tools will be lo
 Versions of OpenOCD compiled for Windows are available from the [releases page of the OpenOCD GitHub mirror](https://github.com/openocd-org/openocd/releases). Uncompress the archive and place its contents in `Program Files/openocd`. You should be able to run OpenOCD from inside WSL like this: `/mnt/c/Program\ Files/openocd/bin/openocd.exe`.
 
 If you want to put OpenOCD in a different location you can, but you will have to remember where you put it and may need to use some extra arguments when debugging and/or change some configuration files.
+
+##### 4. All Done!
+
+That's all the tools that you need to install in order to build and debug the CU InSpace avionics firmware. To test the toolchain, make sure you have the avionics software repository cloned within WSL as described on our [getting started page](Getting-Started), then follow the instructions on the [using the toolchain page](Using-The-Toolchain) to build the project.
 
 ### USB Driver for Segger J-Link
 

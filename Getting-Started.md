@@ -1,6 +1,6 @@
 ## Getting the Required Tools
 
-There are a number of software tools required to work on the avionics firmware. We have a wiki page [here](Installing-The-Toolchain) that describes how to get them.
+There are a number of software tools required to work on the avionics firmware. We have a [wiki page that describes how to get them](Installing-The-Toolchain).
 
 ## Cloning the CU InSpace Avionics Software Repository
 
@@ -26,25 +26,26 @@ One thing that is worth mentioning explicitly here is that things work a lot mor
 
 ## VS Code
 
-[Visual Studio Code](https://code.visualstudio.com) seems to be the editor all the kids are using these days. I much prefer Vim, but since VS Code is so popular I have create come VS Code configuration files that allow you to easily build and debug our project.
+Since [Visual Studio Code](https://code.visualstudio.com) is rather popular these days we have a VS Code workspace configuration that allows you to easily build and debug our project from within VS Code.
 
-You can download an archive [here](Other/cuinspace-vscode.tar.gz) which will unpack to reveal a folder called `vscode`. If you move this folder into your local copy of the repository and rename it `.vscode` VS Code will use the configuration in it when you open the repository folder.
+There is a step by step guide to setting up VS Code on Windows with WSL, but if you are already familiar with VS Code you can skip that and download just an archive [here](Other/cuinspace-vscode.tar.gz) which will unpack to reveal a folder called `vscode`. If you move this folder into your local copy of the repository and rename it `.vscode` VS Code will use the configuration when you open the repository folder. There are instructions [below](#Modifying-the-VS-Code-Configuration-Files) on how to modify the VS Code configuration files if you are not using VS Code on Windows with WSL.
 
-#### Setting up VS Code
+#### Step by Step Guide to Setting up VS Code for WSL
 
 There are a few extensions required to get everything working, and some hoops to jump through if you are using Windows since you will need to configure VS Code to run the project inside of the Windows Subsystem for Linux.
 
-Here is a rough set of steps for what needs to be done to setup VS Code:
+1. Install the extension named "Remote - WSL" by Microsoft. You can search for and install extension from the extension tab, which looks like four boxes, one of which is separated from the others.
+2. Open your WSL installation as a remote in VS Code. To do this, click on the green button with two triangle on it in the bottom left corner of the VS Code window. In the resulting menu, choose "New WSL Window using Distro..." then select the WSL distribution you use from the resulting list (if you don't have any WSL distributions you need to follow our [documentation on install the toolchain](Installing-The-Toolchain) before continuing).
+3. In the new VS Code Windows that opens, install the "C/C++" extension by Microsoft and install the "Cortex-Debug" extension marus25. There are many other available extensions which could be useful, one that is not required but that you might want to check out is Microsoft's "C/C++ Extension Pack".
+4. Open the CU InSpace avionics software repository from within VS Code. This can be done using the "Open Folder..." option in the "File" menu which will present a dialog that lets you choose a folder. If you have cloned the repository inside your home folder within WSL there should be an "avionics-software" option visible, which is the folder you want to open. If you cloned the repository somewhere else you will need to navigate to it, remember that your Windows C: drive can be found from within WSL at /mnt/c. If you have not yet cloned the repository follow the instructions from [above](#Cloning-the-CU-InSpace-Avionics-Software-Repository), you can open a WSL terminal from within VS Code using the "New Terminal" option in the "Terminal" menu and run the git clone command from there.
+5. Now we will download the archive from [here](Other/cuinspace-vscode.tar.gz) which contains our VS Code configuration, unpack it and move the resulting folder inside the repository with the name ".vscode". This will take a few steps:
+   - Open a WSL terminal inside VS Code by choosing "New Terminal" from the "Terminal" menu. Then this terminal opens it should already be in the repository directory.
+   - Download the archive that contains our workspace configuration using the command `wget https://github.com/CarletonURocketry/avionics-software/wiki/Other/cuinspace-vscode.tar.gz`.
+   - Unpack the archive with the command `tar xf cuinspace-vscode.tar.gz.`
+   - Delete the archive with the command `rm cuinspace-vscode.tar.gz`  since we don't need it any more.
+   - Rename the extracted `vscode` folder to `.vscode` by running `mv vscode .vscode`.  Sometimes VS Code can get in the way of this command. If you see an error along the lines of `mv: cannot move 'vscode' to '.vscode': Permission denied` you will need to close VS Code completely, then open a separate WSL terminal, navigate to the the avionics software repository (possibly `cd avionics-software`), and run the `mv` command from above.
 
-1. Install the "Remote - WSL" extension
-2. Open your WSL installation as a remote in VS Code
-3. Install the "C/C++" extension
-4. Install the "Cortex-Debug" extension
-5. Download the archive from [here](Other/cuinspace-vscode.tar.gz) which contains our VS Code configuration
-6. Unpack the archive and move the resulting `vscode` folder to `.vscode` inside your checkout of our repository
-7. Open your checkout of our repository as a folder in VS Code
-
-After completing the above step you should be able to build the project from within VS Code by using clicking "Run Build Task" in the "Terminal" menu. You can also clean the project by clicking "Run Task..." in the same menu then selecting clean. You should also be able to do on-chip debugging inside of VS Code, though you may need to modify some the configuration files a little bit to match the board and debugger hardware you are using.
+After completing the above step you should be able to build the project from within VS Code by using clicking "Run Build Task" in the "Terminal" menu. You can also clean the project by clicking "Run Task..." in the same menu then selecting "clean". You should also be able to do on-chip debugging inside of VS Code, though you may need to modify some the configuration files a little bit to match the board and debugger hardware you are using.
 
 #### Modifying the VS Code Configuration Files
 
@@ -52,4 +53,4 @@ You will need to modify the VS Code configuration files if you are using a setup
 
 You can select the board and variant you wish to build for as well as the type of debugger hardware (CMSIS-DAP or J-Link) you are using with OpenOCD by changing the environment variables specified near the top of `tasks.json`.
 
-If your toolchain is installed in a location other than `/opt/cortex-toolchain` you will need to edit compiler path in `c_ccp_properties.json` as well as the ARM toolchain path in `launch.json`. `c_ccp_properties.json` also has a number of include paths and preprocessor macros that you may wish to change to reflect whether you are working on code for the SAMD21 or the SAME54. In `launch.json` you may need to modify the `serverpath` field if your OpenOCD executable is something other than `/mnt/c/Program Files/openocd/bin/openocd.exe` and you may want to change the `svdFile` field to have `ATSAME54P20A` instead of `ATSAMD21J18A` if you are using the Big MCU board.
+If your toolchain is installed in a location other than `/opt/cortex-toolchain` you will need to edit compiler path in `c_ccp_properties.json` as well as the ARM toolchain path in `launch.json`. `c_ccp_properties.json` also has a number of include paths and preprocessor macros that you may wish to change to reflect whether you are working on code for the SAMD21 or the SAME54. In `launch.json` you may need to modify the `serverpath` field if your OpenOCD executable is something other than `/mnt/c/Program Files/openocd/bin/openocd.exe` and you may want to change the `svdFile` field to have `ATSAME54P20A` instead of `ATSAMD21J18A` if you are debugging on the Big MCU board (the SVD file is used to give you a little window that you can use to inspect all of the peripheral registers on the target from the debugging view).
