@@ -8,7 +8,7 @@ Welcome to the CU InSpace avionics wiki!
 * [Using the ARM toolchain](Using-The-Toolchain)
 * [Blinking an LED](Blinking-an-LED)
 
-##### Some Useful Resources
+#### Some Useful Resources
 
 * [A Guide to C Programming for Beginners (External Link)](http://beej.us/guide/bgc/)
 * [A Guide to Debugging with GDB for Beginners (External Link)](http://beej.us/guide/bggdb/)
