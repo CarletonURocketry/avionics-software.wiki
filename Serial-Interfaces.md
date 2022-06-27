@@ -120,7 +120,7 @@ extern void sercom_uart_put_bytes_blocking(struct sercom_uart_desc_t *uart,
                                            const uint8_t *bytes, uint16_t length);
 ```
 
-These functions work similarly to `sercom_uart_put_string` and `sercom_uart_put_bytes` except that if there is not enough space to copy all of the data into the buffer they will wait until space becomes available. Asynchronous serial is rather slow, so if these functions are used and the buffer becomes full they can take a long time to return. Not that the data is still not fully sent when these functions return, only fully copied to the output buffer to be sent in the background later.
+These functions work similarly to `sercom_uart_put_string` and `sercom_uart_put_bytes` except that if there is not enough space to copy all of the data into the buffer they will wait until space becomes available. Asynchronous serial is rather slow, so if these functions are used and the buffer becomes full they can take a long time to return. Note that the data is still not fully sent when these functions return, only fully copied to the output buffer to be sent in the background later.
 
 Finally, there is a helper function provided to indicate whether there is outstanding data in the output buffer. It is declared as follows:
 
