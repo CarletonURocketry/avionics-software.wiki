@@ -130,7 +130,7 @@ extern uint8_t sercom_uart_out_buffer_empty (struct sercom_uart_desc_t *uart);
 
 ##### Reading Data
 
-Data can be read from the buffer one character at a time, one fixed length string at a time using the following functions:
+Data can be read from the buffer one character at a time or one string (of a fixed length) at a time using the following functions:
 
 ```c
 extern char sercom_uart_get_char (struct sercom_uart_desc_t *uart);
